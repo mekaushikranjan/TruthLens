@@ -100,11 +100,13 @@ def verify_claim(claim: str, on_phase=None) -> dict:
 
     try:
         context, top_url = search_claim_evidence(claim)
-    except Exception:
+    except Exception as e:
+        error_msg = str(e)
+        print(f"[TAVILY ERROR] Claim '{claim[:50]}...' - {error_msg}")
         return {
             "claim": claim,
             "verdict": "False",
-            "explanation": "Could not retrieve search evidence for this claim.",
+            "explanation": f"Search failed: {error_msg[:100]}",
             "correct_fact": "",
             "source_url": "",
             "confidence": "Low",
